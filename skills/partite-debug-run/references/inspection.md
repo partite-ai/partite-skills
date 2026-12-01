@@ -9,10 +9,23 @@ partite --context cloud conversation events CONVERSATION_ID REQUEST_ID -o json
 partite --context cloud conversation response CONVERSATION_ID REQUEST_ID -o json
 partite --context cloud conversation task get CONVERSATION_ID REQUEST_ID -o json
 partite --context cloud trace get CONVERSATION_ID -o json
+partite --context cloud trace request get CONVERSATION_ID REQUEST_ID -o json
 ```
 
-`trace get` accepts a trace ID or conversation ID. A conversation can also be
-addressed by its external ID through CLI conversation commands. When searching:
+`trace get` accepts a trace ID, conversation ID, or external conversation ID. It
+returns trace metadata, optional cost, and all request summaries. Each summary
+has a zero-based `index`, `id` (trace request ID), and `request_id` (runtime
+request ID), plus status and any recorded duration, cost, and token counts.
+Missing token fields mean no value was recorded; reported totals can be partial.
+
+Use `trace request get` to inspect one request's hops, messages, model calls,
+and tool calls. Its second argument accepts a summary index, trace request ID,
+or runtime request ID. Use runtime request IDs for conversation endpoints and
+trace request IDs for evaluation filters. Inspect hop nesting rather than
+assuming array order alone proves causality. For human-readable output, use
+`--full` on `trace request get` to include complete long text and prompts.
+
+When searching:
 
 ```sh
 partite --context cloud trace list --mesh support --since 1d -o json
@@ -20,15 +33,10 @@ partite --context cloud mesh versions support -o json
 partite --context cloud mesh version get support v1 -o json
 ```
 
-Trace list status values are `active`, `cancelled`, and `complete`; these are
-not the request state values. CLI request states include `running`, `waiting`,
+`trace list` returns a `request_count` and optional trace cost for each trace.
+Its `--status` filter accepts `active`, `cancelled`, `complete`, and `failed`;
+these differ from conversation request states such as `running`, `waiting`,
 `completed`, `failed`, and `cancelled`.
-
-The trace contains `id`, `conversation_id`, mesh information, usage, and
-`requests`. Trace requests have both `id` (trace request ID) and `request_id`
-(runtime request ID). Use runtime IDs for conversation endpoints and trace
-request IDs for evaluation filters. Inspect hop nesting rather than assuming
-array order alone proves causality.
 
 ## Read the symptom
 

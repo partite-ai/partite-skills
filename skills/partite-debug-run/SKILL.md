@@ -14,7 +14,8 @@ For request states, consult the [Conversation API guide](https://docs.partite.ai
 
 Check `partite --version`, `context list -o json`, and `context show -o json`.
 If absent, install with
-`go install github.com/partite-ai/partite-cli/cmd/partite@latest` using a compatible
+`brew install partite-ai/tap/partite` on macOS or Linux with Homebrew, or
+`go install github.com/partite-ai/partite-cli/cmd/partite@latest` with a compatible
 Go toolchain. Resolve environment URL overrides without showing secrets. Use an
 explicit context and `-o json` for server commands.
 
@@ -26,9 +27,10 @@ explicit context and `-o json` for server commands.
    unrelated run when more than one matches.
 2. Read the conversation and requests. Separate a failed request from a timeout,
    a request still running, a task waiting for input, or a cancelled request.
-3. Read the trace. Follow the affected request through Agent hops, Link calls,
-   model calls, and tool calls. Find the first relevant error or divergence.
-   Keep trace IDs and runtime request IDs distinct.
+3. Read the trace summaries and identify the affected request. Fetch that request's
+   details, then follow its Agent hops, Link calls, model calls, and tool calls.
+   Find the first relevant error or divergence. Keep trace IDs, trace request
+   IDs, and runtime request IDs distinct.
 4. Check the selected mesh version, Agent versions, input schema, and Model Set.
    Compare against that version, not just today's draft. Separate observed facts
    from suspected causes.
