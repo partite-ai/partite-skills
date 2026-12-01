@@ -46,9 +46,9 @@ partite --context cloud run support-test --label candidate-v1 --intent chat --in
 partite --context cloud eval evaluation list --mesh support-test --rubric support-quality -o json
 ```
 
-Keep each run's conversation/request IDs, then use traces to map runtime request
-IDs to trace request IDs. The evaluation filter `--request` expects the trace
-request ID, not the runtime request ID. Inspect matching results rather than
+Keep each run's conversation/request IDs, then use `trace get CONVERSATION_ID -o json`
+to map the summary's runtime `request_id` to its trace request `id`. The
+evaluation filter `--request` expects the trace request ID, not the runtime request ID. Inspect matching results rather than
 assuming the newest evaluation belongs to the last submitted case.
 
 After the temporary test, stop only the monitor created for it:

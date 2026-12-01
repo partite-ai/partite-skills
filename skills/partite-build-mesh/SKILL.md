@@ -17,7 +17,8 @@ schema subset and grounding rules.
 
 Check `partite --version`, `context list -o json`, and `context show -o json`.
 If the CLI is absent, install with
-`go install github.com/partite-ai/partite-cli/cmd/partite@latest` using a compatible
+`brew install partite-ai/tap/partite` on macOS or Linux with Homebrew, or
+`go install github.com/partite-ai/partite-cli/cmd/partite@latest` with a compatible
 Go toolchain. Check environment URL and credential overrides without printing
 secrets. Use explicit `--context NAME` and `-o json` for server commands.
 

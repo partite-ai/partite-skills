@@ -98,8 +98,11 @@ define the agent's permitted final outputs.
 ## Check execution
 
 Save `conversation_id` and `request_id` from the run result. Use the returned
-conversation ID with `partite --context cloud trace get CONVERSATION_ID -o json`.
-Check the actual answer against the task. The result status must be completed.
+conversation ID with `partite --context cloud trace get CONVERSATION_ID -o json`
+to see request summaries. To inspect the request's agents, messages, and model
+calls, use `partite --context cloud trace request get CONVERSATION_ID REQUEST_ID -o json`
+with the request ID from the run result. Check the actual answer against the
+task. The result status must be completed.
 If the command returns a task (exit 9), inspect it; do not answer an approval
 request on the user's behalf without authorization. Exit 10 means the wait
 expired, not that the server request failed. Inspect the existing request before

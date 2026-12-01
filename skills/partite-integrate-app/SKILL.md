@@ -15,7 +15,8 @@ explains the runtime concepts and links to the full endpoint reference.
 ## Discover with the CLI
 
 Check `partite --version` and the selected context. If absent, install with
-`go install github.com/partite-ai/partite-cli/cmd/partite@latest` using a compatible
+`brew install partite-ai/tap/partite` on macOS or Linux with Homebrew, or
+`go install github.com/partite-ai/partite-cli/cmd/partite@latest` with a compatible
 Go toolchain. Resolve environment URL overrides without exposing credentials.
 Use explicit `--context NAME` and `-o json` for discovery.
 

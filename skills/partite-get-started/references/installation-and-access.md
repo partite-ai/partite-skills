@@ -10,35 +10,30 @@ partite --version
 partite --help
 ```
 
-If a working CLI is present, keep it unless an update is needed. If it is absent,
-check `go version`. The CLI source used for these examples declares Go 1.26.5.
-Use a compatible Go toolchain. If Go is absent, use the user's normal toolchain
-installation method; do not invent a Homebrew package or a binary download URL.
+If a working CLI is present, keep it unless an update is needed. On macOS or
+Linux with Homebrew, install the released CLI with:
 
-Install the released CLI:
+```sh
+brew install partite-ai/tap/partite
+```
+
+Alternatively, with a compatible Go toolchain, install it with:
 
 ```sh
 go install github.com/partite-ai/partite-cli/cmd/partite@latest
 ```
 
-For repeatable environments, use the team's chosen release tag in place of
-`latest`. Report the version that was installed. A version of `dev` is possible
-for local builds; also check `go version -m` on the binary for module details.
+For repeatable Go installations, use the team's chosen release tag in place of
+`latest`. Report the version installed. A version of `dev` is possible for local
+builds; also check `go version -m` on a Go binary for module details.
 
-Go places the executable in `GOBIN` when set, or the first `GOPATH` entry's `bin`
-directory otherwise. Inspect `go env GOBIN GOPATH`. Add that directory to the
-current process PATH. For example, when GOBIN is empty and GOPATH has one entry:
-
-```sh
-export PATH="$(go env GOPATH)/bin:$PATH"
-partite --version
-partite --help
-```
-
-Use the actual directory for multiple GOPATH entries. On Windows, use
-`Get-Command partite`, the Go binary directory, and the PowerShell PATH syntax.
-Explain any persistent PATH change before editing a shell profile. Installation
-must finish before resource commands are attempted.
+For Go installations, the executable is in `GOBIN` when set, or the first
+`GOPATH` entry's `bin` directory otherwise. Inspect `go env GOBIN GOPATH` and add
+the actual directory to the current process PATH if needed. On Windows, use
+`Get-Command partite` and PowerShell PATH syntax. Explain any persistent PATH
+change before editing a shell profile. Run `partite --version` and `partite
+--help` after installation. Installation must finish before resource commands
+are attempted.
 
 If the user explicitly wants the local CLI source and has its checkout, run
 `GOWORK=off go build -o <chosen-bin-directory>/partite ./cmd/partite` from that
