@@ -15,8 +15,8 @@ Conversation on a selected Mesh version
 ```
 
 The Conversation API accepts a Mesh ID with one explicit selector: version
-ordinal, version label, or `draft: true`. Alternatively, a Route ID selects the
-version. A draft is not selected implicitly. Further messages use the existing
+ordinal, version label, or `latest: true`. Alternatively, a Route ID selects the
+version. Latest resolves when the conversation starts. Further messages use the existing
 Conversation rather than selecting a new version each turn.
 
 | Request state | Meaning |

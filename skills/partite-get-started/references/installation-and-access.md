@@ -14,7 +14,7 @@ If a working CLI is present, keep it unless an update is needed. On macOS or
 Linux with Homebrew, install the released CLI with:
 
 ```sh
-brew install partite-ai/tap/partite
+brew install partite-ai/tap/cli
 ```
 
 Alternatively, with a compatible Go toolchain, install it with:

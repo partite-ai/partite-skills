@@ -1,6 +1,6 @@
 ---
 name: partite-build-mesh
-description: Create or extend a Partite Mesh with typed agents, intents, links, and tools through the CLI. Use for mesh design and draft configuration changes after connection setup.
+description: Create or extend a Partite Mesh with typed agents, intents, links, and tools through the CLI. Use for mesh design and versioned configuration changes after connection setup.
 ---
 
 # Build or extend a mesh
@@ -17,10 +17,12 @@ schema subset and grounding rules.
 
 Check `partite --version`, `context list -o json`, and `context show -o json`.
 If the CLI is absent, install with
-`brew install partite-ai/tap/partite` on macOS or Linux with Homebrew, or
+`brew install partite-ai/tap/cli` on macOS or Linux with Homebrew, or
 `go install github.com/partite-ai/partite-cli/cmd/partite@latest` with a compatible
 Go toolchain. Check environment URL and credential overrides without printing
 secrets. Use explicit `--context NAME` and `-o json` for server commands.
+
+If mesh configuration commands fail on the removed GraphQL field `draftVersion`, inspect or save the mesh in the console. Use its mesh ID and numeric version for CLI runs. Read back the saved graph before retrying a write.
 
 Inspect the target mesh, its versions, referenced agents, and Model Set before
 editing. Ask for the intended behavior only when the request does not establish
@@ -28,7 +30,7 @@ it. Define entry intents, input and response schemas, tool needs, and the
 conditions for each agent handoff. Add agents only when their separate
 instructions or tool access help the task.
 
-## Implement the draft
+## Save the graph
 
 Read [configuration and version rules](references/configuration.md) before
 changing a graph. Use the exported CLI spec as the starting point for existing
@@ -45,12 +47,11 @@ variables or secret storage, outside configuration exports.
 
 ## Verify
 
-Run representative inputs on `--draft`, including an input for each changed
+Run representative inputs against the saved version number with `--version`, including an input for each changed
 intent or link. Check final responses and traces, not just resource creation.
 Calls can incur model charges or tool effects; keep test actions within the
 user's request. Do not replay a side-effecting operation just to obtain a trace.
 
-Publish only when requested, with an unused label. Publishing and changing
-production Routes are separate actions. Return the changed resources, version
+Apply or move a release label only when requested. Check its current target first. Changing a production Route is a separate action. Return the changed resources, version
 selection, test results, and any remaining errors. Do not claim that existing
 conversations moved to the new configuration.

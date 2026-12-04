@@ -88,7 +88,12 @@ links: []
 partite --context cloud agent create -f agent.yaml -o json
 partite --context cloud mesh create -f mesh.yaml -o json
 partite --context cloud mesh get onboarding-mesh -o json
-partite --context cloud run onboarding-mesh --draft --intent chat --input '{"text":"Say hello in one sentence."}' -o json
+```
+
+Set `MESH_ID` and `VERSION` to the mesh ID and numeric version of the graph just saved. With an older CLI that cannot read the graph, take both from the console.
+
+```sh
+partite --context cloud run "$MESH_ID" --version "$VERSION" --intent chat --input '{"text":"Say hello in one sentence."}' -o json
 ```
 
 The CLI calls mesh entry points `input`; the runtime calls them `intent`. The
@@ -102,21 +107,18 @@ conversation ID with `partite --context cloud trace get CONVERSATION_ID -o json`
 to see request summaries. To inspect the request's agents, messages, and model
 calls, use `partite --context cloud trace request get CONVERSATION_ID REQUEST_ID -o json`
 with the request ID from the run result. Check the actual answer against the
-task. The result status must be completed.
+task. The CLI result status must be `complete`.
 If the command returns a task (exit 9), inspect it; do not answer an approval
 request on the user's behalf without authorization. Exit 10 means the wait
 expired, not that the server request failed. Inspect the existing request before
 starting another run. Do not repeat runs indefinitely after a model error.
 
-## Optional stable version
+## Optional release label
 
-Check `mesh versions onboarding-mesh -o json` for an unused label, then:
+If the user requests a release label, select the tested version number in the console and assign the requested label. Check whether the label already selects another version before moving it. Start a new conversation to verify it, substituting the assigned label below:
 
 ```sh
-partite --context cloud mesh publish onboarding-mesh --label onboarding-v1 -o json
-partite --context cloud run onboarding-mesh --label onboarding-v1 --intent chat --input '{"text":"Say hello in one sentence."}' -o json
+partite --context cloud run "$MESH_ID" --label "$LABEL" --intent chat --input '{"text":"Say hello in one sentence."}' -o json
 ```
 
-Publishing freezes the draft under the new label and opens a new draft. A label
-is used once per mesh. It does not change a Route. New conversations need an
-explicit selector: `--draft`, `--label`, `--version`, or `--route`.
+Labels refer to existing mesh versions. A caller that needs the newest saved version can use `"latest": true` in the Conversation API. Routes select a version separately.

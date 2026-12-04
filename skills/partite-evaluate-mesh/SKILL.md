@@ -16,7 +16,7 @@ runs on completed traces, including traces sent from self-hosted engines.
 ## Establish the evaluation
 
 Check `partite --version` and the target context. If absent, install with
-`brew install partite-ai/tap/partite` on macOS or Linux with Homebrew, or
+`brew install partite-ai/tap/cli` on macOS or Linux with Homebrew, or
 `go install github.com/partite-ai/partite-cli/cmd/partite@latest` with a compatible
 Go toolchain. Resolve environment URL overrides without exposing credentials.
 Use explicit `--context NAME` and `-o json` for server commands.
@@ -51,6 +51,6 @@ Missing or failed measurements are not zero scores or successful checks.
 
 Return the rubric and metric choices, selected mesh versions, sample scope,
 completed and failed counts, scores, agreed pass criteria, monitor state, and
-limits of the comparison. Do not publish a version or change Routes as a side
+limits of the comparison. Do not move a release label or change Routes as a side
 effect of evaluation. If Enterprise is unavailable, explain the limit and offer
 explicit response checks without calling them Enterprise evaluations.
