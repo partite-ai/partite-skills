@@ -1,6 +1,6 @@
 {
   "name": "partite-ai",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Build, integrate, debug, and evaluate Partite meshes, and author Particle tools.",
   "author": {
     "name": "Partite.ai",
