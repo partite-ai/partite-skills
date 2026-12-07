@@ -72,7 +72,4 @@ was requested, use `conversation task complete --help` and the observed
 `response_schema` before submitting an answer. Keep the user's approval decision
 separate from technical JSON validation.
 
-An Agent edit creates a version but does not automatically select it in the
-mesh draft. Inspect pins and use `mesh set-agent-version` for an intended update.
-Published mesh versions and existing conversations do not change when a draft
-is edited. Report a draft-only fix as a draft-only fix.
+Inspect the Agent version pinned by the mesh version that ran. For a requested repair, save the updated graph with the intended Agent version. Verify it in a new conversation. Report the tested version number and whether any label or Route now selects it.

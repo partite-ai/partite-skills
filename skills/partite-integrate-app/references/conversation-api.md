@@ -19,8 +19,8 @@ Start a conversation with `POST /conversations`. Select exactly one target:
 ```
 
 Inside `mesh`, choose exactly one of `version_label` (string), `version`
-(integer ordinal), or `draft: true`. Alternatively use
-`{"route_id":"ROUTE_ID"}` instead of `mesh`. Use real IDs, not CLI names.
+(integer ordinal), or `latest: true`. Alternatively use
+`{"route_id":"ROUTE_ID"}` instead of `mesh`. Use mesh and route IDs. Latest resolves at creation time. Subsequent requests in this conversation keep the selected version.
 
 To start the first request at the same time, add `intent` (string) and `input`
 (object matching the discovered schema). Optional conversation fields are

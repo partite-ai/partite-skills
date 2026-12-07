@@ -78,7 +78,7 @@ after checking which existing resource it resolves and the full desired spec.
 ## Agent versions and tools
 
 Agent changes create versions. A mesh can still point at an older Agent version.
-Inspect the mesh draft's `agent_version_id`, `from_agent_version_id`, and
+Inspect the saved mesh graph’s `agent_version_id`, `from_agent_version_id`, and
 `to_agent_version_id`. After an intended Agent change, select its version:
 
 ```sh
@@ -87,8 +87,7 @@ partite --context cloud mesh set-agent-version support triage -o json
 ```
 
 `set-agent-version` selects the latest Agent version by default; pass
-`--version AGENT_VERSION_ID` to pin a specific one. Updating a published mesh
-requires a new mesh version; it does not rewrite the published graph.
+`--version AGENT_VERSION_ID` to pin a specific one. Saving that selection creates a new mesh version. Earlier versions keep their agent pins.
 
 For MCP tools, inspect `partite mcp --help` and `partite agent update --help`.
 `--mcp-connection`, `--particle`, `--skill`, and similar association flags replace
@@ -96,15 +95,12 @@ their corresponding lists. Use the full retained list or a complete spec with
 filters. A `--skill` association refers to a skill executed inside Mesh, not to
 this developer skill package.
 
-## Drafts and release checks
+## Verify the saved version
+
+Set `MESH_ID` and `VERSION` from the saved mesh's ID and numeric version in the console or a compatible CLI. Test that exact version:
 
 ```sh
-partite --context cloud run support --draft --intent chat --input '{"text":"Explain this invoice."}' -o json
-partite --context cloud mesh publish support --label v2 -o json
-partite --context cloud mesh version get support v2 -o json
+partite --context cloud run "$MESH_ID" --version "$VERSION" --intent chat --input '{"text":"Explain this invoice."}' -o json
 ```
 
-Use a free label. Publishing freezes the current draft and opens a new one.
-`mesh draft --from-version` copies version content and can replace current draft
-work; do not use it as an automatic repair. Existing conversations retain their
-selected mesh version. Test a new conversation to verify a new version.
+If a release label is requested, assign it to the tested version in the console. Check its current target before moving it. Start a new conversation with `--label` to verify the release. Existing conversations keep their selected version.

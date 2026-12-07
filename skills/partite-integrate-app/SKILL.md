@@ -15,14 +15,13 @@ explains the runtime concepts and links to the full endpoint reference.
 ## Discover with the CLI
 
 Check `partite --version` and the selected context. If absent, install with
-`brew install partite-ai/tap/partite` on macOS or Linux with Homebrew, or
+`brew install partite-ai/tap/cli` on macOS or Linux with Homebrew, or
 `go install github.com/partite-ai/partite-cli/cmd/partite@latest` with a compatible
 Go toolchain. Resolve environment URL overrides without exposing credentials.
 Use explicit `--context NAME` and `-o json` for discovery.
 
 Inspect `mesh get MESH`, `mesh versions MESH`, and any selected Route. Resolve
-names to IDs for HTTP calls. Select the intended published version or Route.
-Use a draft only for development when the user asks for it.
+names to IDs for HTTP calls. Select the intended version by number or label, or use a Route. For HTTP callers that should follow new saves, explicitly select `"latest": true`.
 
 Create a conversation on that selector with `conversation create MESH --label
 LABEL -o json`, then call `conversation intents CONVERSATION_ID -o json`.

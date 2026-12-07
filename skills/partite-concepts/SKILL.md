@@ -13,7 +13,7 @@ no other skill, installed CLI, credentials, or running server.
 ## Select the relevant reference
 
 - [Configuration and versions](references/configuration.md): Model Providers,
-  Model Profiles, Model Sets, Agents, Meshes, Intents, Links, drafts, and Routes.
+  Model Profiles, Model Sets, Agents, Meshes, Intents, Links, immutable versions, and Routes.
 - [Conversations and traces](references/runtime.md): requests, tasks, typed
   messages, resources, grounding, and execution state.
 - [Tools, skills, and memory](references/tools-and-memory.md): what each adds,
@@ -35,8 +35,7 @@ invent a documentation path, command, API field, or feature to fill a gap.
 
 If published prose and an API example disagree, check the target version's
 endpoint contract or installed CLI help before giving executable instructions.
-For example, new conversations require an explicit version selector; do not
-infer a default draft from older draft-testing prose. If live docs are
+For example, starting a conversation by mesh ID requires an explicit version selector, including when requesting latest. If live docs are
 unavailable, explain from these references and state that current behavior was
 not verified when that affects the answer.
 

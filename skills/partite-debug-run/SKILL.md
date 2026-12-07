@@ -14,7 +14,7 @@ For request states, consult the [Conversation API guide](https://docs.partite.ai
 
 Check `partite --version`, `context list -o json`, and `context show -o json`.
 If absent, install with
-`brew install partite-ai/tap/partite` on macOS or Linux with Homebrew, or
+`brew install partite-ai/tap/cli` on macOS or Linux with Homebrew, or
 `go install github.com/partite-ai/partite-cli/cmd/partite@latest` with a compatible
 Go toolchain. Resolve environment URL overrides without showing secrets. Use an
 explicit context and `-o json` for server commands.
@@ -32,9 +32,9 @@ explicit context and `-o json` for server commands.
    Find the first relevant error or divergence. Keep trace IDs, trace request
    IDs, and runtime request IDs distinct.
 4. Check the selected mesh version, Agent versions, input schema, and Model Set.
-   Compare against that version, not just today's draft. Separate observed facts
+   Compare the trace with the saved configuration for that version. Separate observed facts
    from suspected causes.
-5. Recommend the smallest correction. When repair is in scope, change the draft
+5. Recommend the smallest correction. When repair is in scope, save the corrected configuration as a new mesh version
    and run a bounded test with safe input. New configuration needs a new
    conversation for a valid comparison. Do not replay side effects without the
    user's authorization.

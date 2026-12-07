@@ -23,12 +23,14 @@ references below contain the steps needed for this workflow.
    such as the user's provider or the purpose of the mesh.
 3. Read [first mesh](references/first-mesh.md). Use its complete sample or adapt
    it to the user's task. Keep the first run small: one agent and one intent.
-4. Run the draft with explicit JSON input and `-o json`. A completed response
+4. Run the saved version by number with explicit JSON input and `-o json`. A completed response
    proves execution; creating configuration alone does not. Inspect the trace.
-5. If a stable version is part of the request, publish with a new label and test
+5. If a release label is requested, assign it to the tested version and test
    a new conversation on that label. Do not change Routes as part of onboarding.
 
 ## Execution rules
+
+If mesh configuration commands fail on the removed GraphQL field `draftVersion`, inspect or save the mesh in the console. Use its mesh ID and numeric version for CLI runs. Read back the saved graph before retrying a write.
 
 - Use an explicit context on server commands. Check for environment overrides.
 - Prefer CLI commands over direct GraphQL during setup. Read command `--help`
