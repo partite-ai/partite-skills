@@ -1,6 +1,6 @@
 {
   "name": "@partite-ai/skills",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Build, integrate, debug, and evaluate Partite meshes, and author Particle tools.",
   "private": true,
   "license": "FSL-1.1-ALv2",

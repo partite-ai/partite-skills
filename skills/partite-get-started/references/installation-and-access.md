@@ -60,15 +60,41 @@ Resolve unintended overrides before changing any server resources.
   authentication. Use it only when the user's Mesh server is running there.
   This skill does not deploy a new Mesh server.
 - Another server: create a context with
-  `partite context set NAME --url URL`. Use an API key through
-  `PARTITE_API_TOKEN`, or feed it to
-  `partite --context NAME login --with-api-key` through standard input.
+  `partite context set NAME --url URL` if it does not already exist. If the
+  server requires an API key, use the instructions below.
 
 Use `partite --context NAME whoami -o json` when authenticated identity is
 available. Check server access with
 `partite --context NAME model-provider list -o json`; local no-auth access
 does not require a cloud identity. CLI credentials and model provider
 credentials serve different purposes.
+
+### API keys for servers that require authentication
+
+Verify the context and effective server URL before using a key. For the
+configuration access check, use a key for that server with `configuration:read`.
+Use the actual context name in the commands you give the user.
+
+Tell the user to keep the API key out of chat. If `PARTITE_API_TOKEN` is
+already exported with the correct key in the shell that will run the CLI,
+check access directly. The CLI uses that key without a separate login.
+
+```sh
+partite --context NAME model-provider list -o json
+```
+
+If the user needs to enter a key, give them this command to run in their own
+terminal. It saves the key for that context. The CLI hides the key as the user
+enters it at the `API key token:` prompt.
+
+```sh
+partite --context NAME login --with-api-key
+```
+
+Then run the access check. Confirm the key through the result of the read
+operation. A successful login only confirms that the CLI saved the key.
+Check the saved key from a shell without a credential override. Ask the
+user to share only the outcome or an error message with any secrets removed.
 
 Cloud login stores credentials in the OS keychain. `PARTITE_NO_KEYRING=1`
 selects the CLI credential file instead. Do not enable it just to bypass a login
