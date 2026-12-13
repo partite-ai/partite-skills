@@ -1,6 +1,6 @@
 ---
 name: write-particle-typescript
-description: Create, edit, or extend a Partite Particle in TypeScript or JavaScript using Particlefile.ts or Particlefile.js. Use for tool handlers, API integrations, credentials, and runtime capabilities. For Python Particles, use the corresponding language skill when available.
+description: Create, edit, or extend a Partite Particle in TypeScript or JavaScript using Particlefile.ts or Particlefile.js. Use for tool handlers, API integrations, credentials, and runtime capabilities. This is the default for Particles, so use it whenever the user asks for a Particle without naming a language. Use the Python skill only when the user asks for Python or the Particle is a Particlefile.py.
 license: Apache-2.0
 ---
 

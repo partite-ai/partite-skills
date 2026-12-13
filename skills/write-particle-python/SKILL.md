@@ -1,6 +1,6 @@
 ---
 name: write-particle-python
-description: Create, edit, or extend a Partite Particle in Python using Particlefile.py. Use for Python tool handlers, API integrations, credentials, and runtime capabilities. For TypeScript or JavaScript Particles, use the corresponding language skill when available.
+description: Create, edit, or extend a Partite Particle in Python using Particlefile.py. Use for Python tool handlers, API integrations, credentials, and runtime capabilities. Use only when the user asks for Python or the Particle is already a Particlefile.py; when no language is named, use the TypeScript skill, which is the default.
 license: Apache-2.0
 ---
 
