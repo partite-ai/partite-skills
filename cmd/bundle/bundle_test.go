@@ -367,7 +367,7 @@ func TestParticleSkillsRetainLicenseInEveryBundle(t *testing.T) {
 			if err != nil || !bytes.Equal(license, read(t, filepath.Join(root, filepath.FromSlash(licenseName)))) {
 				t.Fatalf("%s: source license differs for %s", artifact.Format, skill)
 			}
-			if !bytes.Contains(read(t, filepath.Join(root, "skills", skill, "SKILL.md")), []byte("license: GPL-3.0-or-later")) {
+			if !bytes.Contains(read(t, filepath.Join(root, "skills", skill, "SKILL.md")), []byte("license: Apache-2.0")) {
 				t.Fatalf("%s: missing per-skill license declaration", skill)
 			}
 		}
