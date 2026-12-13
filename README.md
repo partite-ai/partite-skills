@@ -175,7 +175,7 @@ rather than editing separate copies for each host.
 
 The Mesh skills and package tooling retain the existing
 [FSL-1.1-ALv2 license](LICENSE.md). The imported Particle authoring skills retain
-their source project's GPL-3.0-or-later license, included within each skill:
+their source project's Apache-2.0 license, included within each skill:
 
 - [Python skill license](skills/write-particle-python/LICENSE)
 - [TypeScript/JavaScript skill license](skills/write-particle-typescript/LICENSE)

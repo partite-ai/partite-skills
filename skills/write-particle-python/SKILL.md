@@ -1,7 +1,7 @@
 ---
 name: write-particle-python
-description: Create, edit, or extend a Partite Particle in Python using Particlefile.py. Use for Python tool handlers, API integrations, credentials, and runtime capabilities. For TypeScript or JavaScript Particles, use the corresponding language skill when available.
-license: GPL-3.0-or-later
+description: Create, edit, or extend a Partite Particle in Python using Particlefile.py. Use for Python tool handlers, API integrations, credentials, and runtime capabilities. Use only when the user asks for Python or the Particle is already a Particlefile.py; when no language is named, use the TypeScript skill, which is the default.
+license: Apache-2.0
 ---
 
 # Write a Python particle
@@ -96,6 +96,11 @@ particle = Particle(
 - `input_schema`: JSON Schema Draft 2020-12, object-rooted. The host
   validates arguments against it *before* calling your handler, so
   you can trust the dict shape inside.
+- `output_schema` (optional): JSON Schema Draft 2020-12, object-rooted,
+  for the handler's return value. The host validates the result
+  against it after the handler runs; a mismatch is a handler error.
+  MCP clients see it as the tool's `outputSchema` and get the result
+  as `structuredContent`.
 - `handler`: a plain callable taking one positional dict and returning
   any JSON-serializable value. May be `def` or `async def`; async
   handlers run on a one-shot poll loop. Raise to surface an error.
@@ -363,8 +368,19 @@ Declare in the PEP 723 block at the top of the file:
 
 Constraints:
 
-- **Pure-Python wheels only.** Anything that needs a C extension
-  (numpy, pydantic v1, lxml, ...) won't load.
+- **Pure-Python wheels work from PyPI.** A package with a C or Rust
+  extension works only if the particle wheels index
+  (https://partite-ai.github.io/particle-python-wheels/) has a
+  WebAssembly build of it: today cffi, cryptography, duckdb, numpy,
+  pandas, pydantic (through pydantic-core), PyYAML and regex. The
+  build picks those automatically; any other native package (lxml,
+  psycopg, ...) fails to resolve.
+- **Native extensions pin the Python version.** A particle that
+  pulls in one of those wheels is built for one CPython ABI, so
+  `particle build` records the runtime it used (`python/3.15`).
+  Pure-Python particles run on whatever Python the host has.
+  `particle build --runtime python/3.14` builds on (and pins) a
+  specific version.
 - Standard library is largely available — `json`, `re`, `hashlib`,
   `hmac`, `base64`, `secrets`, `datetime`, `urllib.parse`, `asyncio`,
   `email`, etc. all work.
@@ -523,4 +539,4 @@ invent other names.
 ## Source and license
 
 Adapted from the [Particles Python authoring skill](https://github.com/partite-ai/particles/blob/main/skills/write-particle-python/SKILL.md).
-The source license is retained: [GPL-3.0-or-later](LICENSE).
+The source license is retained: [Apache-2.0](LICENSE).

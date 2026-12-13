@@ -1,7 +1,7 @@
 ---
 name: write-particle-typescript
-description: Create, edit, or extend a Partite Particle in TypeScript or JavaScript using Particlefile.ts or Particlefile.js. Use for tool handlers, API integrations, credentials, and runtime capabilities. For Python Particles, use the corresponding language skill when available.
-license: GPL-3.0-or-later
+description: Create, edit, or extend a Partite Particle in TypeScript or JavaScript using Particlefile.ts or Particlefile.js. Use for tool handlers, API integrations, credentials, and runtime capabilities. This is the default for Particles, so use it whenever the user asks for a Particle without naming a language. Use the Python skill only when the user asks for Python or the Particle is a Particlefile.py.
+license: Apache-2.0
 ---
 
 # Write a TypeScript/JavaScript particle
@@ -82,6 +82,11 @@ export default {
   validates arguments against it *before* calling your handler, so
   you can trust the input shape inside the handler. Use `required`
   to mark mandatory fields; supply `default` for optionals.
+- `outputSchema` (optional): JSON Schema Draft 2020-12, object-rooted,
+  for the handler's return value. The host validates the result
+  against it after the handler runs; a mismatch is a handler error.
+  MCP clients see it as the tool's `outputSchema` and get the result
+  as `structuredContent`.
 - `handler`: sync or async. Return any JSON-serializable value.
   Throw to surface an error to the caller — the thrown message is
   what they see.
@@ -458,4 +463,4 @@ do not invent other names.
 ## Source and license
 
 Adapted from the [Particles TypeScript authoring skill](https://github.com/partite-ai/particles/blob/main/skills/write-particle-typescript/SKILL.md).
-The source license is retained: [GPL-3.0-or-later](LICENSE).
+The source license is retained: [Apache-2.0](LICENSE).
